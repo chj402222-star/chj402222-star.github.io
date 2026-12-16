@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 선물 내용은 주소의 # 뒷부분에만 있다. 브라우저는 # 뒷부분을 서버로 보내지 않고, 이 페이지는 바깥으로 아무것도 보내지 않는다. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e1b3a">
+<title>옥자할매 부적 선물이 도착했어요</title>
+<meta name="description" content="봉투를 열어 보세요">
+<!-- 링크 미리보기(카카오톡 등): 닫힌 봉투 그림 하나. 부적 내용은 미리보기에 넣지 않는다. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="옥자할매 운세집">
+<meta property="og:title" content="옥자할매 부적 선물이 도착했어요">
+<meta property="og:description" content="봉투를 열어 보세요">
+<meta property="og:image" content="https://chj402222-star.github.io/gift/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="옥자 도장으로 봉한 부적 봉투">
+<meta property="og:url" content="https://chj402222-star.github.io/gift/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="gift.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="preload" href="img/okja_smile.webp" as="image">
+</head>
+<body>
+<main id="page" class="loading">
+  <div class="screen">
+  <header class="okja" aria-live="polite">
+    <img class="okja-face" src="img/okja_smile.webp" width="240" height="285" alt="">
+    <div class="bubble">
+      <p class="line" id="line-a"></p>
+      <p class="line" id="line-b" aria-hidden="true"></p>
+    </div>
+  </header>
+
+  <section class="stage" id="stage">
+    <canvas id="canvas" aria-hidden="true"></canvas>
+    <button type="button" id="open" class="open" aria-label="선물 봉투. 눌러서 열어 보세요."></button>
+    <div class="talisman-label" id="talisman-label" role="img" hidden></div>
+    <div class="card" id="card" hidden>
+      <p class="card-from" id="card-from"></p>
+      <p class="card-message" id="card-message"></p>
+    </div>
+  </section>
+
+  <section class="slot" id="slot">
+    <p class="hint" id="hint" hidden>봉투를 눌러 열어 보세요</p>
+    <button type="button" class="skip" id="skip" hidden>건너뛰기</button>
+    <div class="actions" id="actions" hidden>
+      <button type="button" class="btn primary" id="save">부적 저장하기</button>
+      <a class="btn" id="get" href="#" rel="noopener">나도 옥자할매한테 부적 받기</a>
+    </div>
+  </section>
+
+  <section class="broken" id="broken" hidden>
+    <p class="broken-text">링크가 잘렸거나 내용을 읽을 수 없어요.</p>
+    <a class="btn primary" id="broken-get" href="#" rel="noopener">옥자할매 운세집 받기</a>
+  </section>
+  </div>
+
+  <footer class="foot">
+    <p>부적은 기원을 담은 소장 아이템이며 특정한 결과를 보장하지 않아요.</p>
+    <p>선물 내용은 링크 안에만 담겨 있어요. 이 페이지는 내용을 어디에도 보내거나 저장하지 않아요.</p>
+    <p><a href="../privacy/">개인정보 처리방침</a> · <a href="font/OFL-GowunBatang.txt">글꼴 라이선스</a></p>
+  </footer>
+
+  <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+    <div class="overlay-box">
+      <p class="overlay-title" id="overlay-title">부적 그림</p>
+      <img id="overlay-img" alt="저장할 부적 그림">
+      <p class="overlay-hint" id="overlay-hint">그림을 길게 눌러 저장해 주세요.</p>
+      <a class="overlay-ext" id="overlay-ext" href="#" hidden>기본 브라우저로 열기</a>
+      <button type="button" class="btn" id="overlay-close">닫기</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <noscript><p class="noscript">봉투를 열려면 자바스크립트를 켜 주세요.</p></noscript>
+</main>
+<script src="data.js"></script>
+<script src="gift-codec.js"></script>
+<script src="gift.js"></script>
+</body>
+</html>

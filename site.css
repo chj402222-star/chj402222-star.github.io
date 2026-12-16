@@ -1,0 +1,42 @@
+/* 공개 페이지 공통(첫 화면, 개인정보 처리방침, 찾을 수 없음). 선물 페이지는 gift/gift.css. */
+:root {
+  --paper: #f4ecdc;
+  --card: #fffdf8;
+  --ink: #2a241e;
+  --sub: #6b6052;
+  --line: #e0d3ba;
+  --seal: #b23a24;
+  --night: #1e1b3a;
+  --gold: #e9c46a;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+main { max-width: 760px; margin: 0 auto; padding: 28px 20px 48px; }
+h1 { font-size: 26px; line-height: 1.35; margin: 8px 0 20px; }
+h2 { font-size: 20px; margin: 32px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 22px 0 8px; }
+a { color: var(--seal); }
+code { background: #efe5d2; padding: 0 4px; border-radius: 4px; font-size: 0.92em; }
+blockquote { margin: 16px 0; padding: 10px 14px; background: var(--card); border-left: 4px solid var(--gold); }
+.table { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 15px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #efe5d2; }
+.hero { text-align: center; padding: 24px 0 8px; }
+.hero img { width: 140px; height: auto; }
+.btn {
+  display: inline-block; min-height: 48px; padding: 12px 22px; border-radius: 26px;
+  background: var(--night); color: #f7f1e4; text-decoration: none; font-weight: 700;
+}
+.links { list-style: none; padding: 0; text-align: center; }
+.links li { margin: 10px 0; }
+.small { font-size: 14px; color: var(--sub); }
+footer { margin-top: 40px; text-align: center; }
