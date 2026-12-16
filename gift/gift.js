@@ -196,6 +196,29 @@
     $('line-b').setAttribute('aria-hidden', which === 'b' ? 'false' : 'true');
   }
 
+  // 주소만으로 열었을 때(# 뒤도 ?p= 도 없음, v2.23): 찢어진 봉투가 아니라 맞이 화면과 예시 선물.
+  var noPayload = location.hash.replace(/^#/, '').trim() === '' && !/[?&]p=/.test(location.search);
+  if (!gift && noPayload) {
+    $('line-a').textContent = D.lines.empty;
+    $('line-b').textContent = '';
+    setLine('a');
+    document.title = '옥자할매 부적 선물 · 옥자할매 운세집';
+    stage.hidden = true;
+    $('slot').hidden = true;
+    $('welcome').hidden = false;
+    $('welcome-get').href = isIOS ? PLAY : playUrl('gift_home');
+    if (isIOS) $('welcome-get').textContent = '구글 플레이에서 보기';
+    $('welcome-demo').addEventListener('click', function (e) {
+      e.preventDefault();
+      var t = new Date();
+      window.scrollTo(0, 0);
+      // 예시: 할매가 구경 온 사람에게 보내는 소원성취 부적(오늘 날짜). 링크가 바뀌면 페이지가 다시 읽힌다.
+      location.hash = C.encode({ t: 'TAL.THEME.WISH', n: '마음속 소원', z: null, d: [t.getFullYear(), t.getMonth() + 1, t.getDate()], f: '옥자할매', m: '구경 와 줘서 고맙구먼', c: 'n' });
+    });
+    page.classList.remove('loading');
+    return;
+  }
+
   if (!gift || !def || !lay) {
     // 찢어진 봉투.
     $('line-a').textContent = D.lines.broken;

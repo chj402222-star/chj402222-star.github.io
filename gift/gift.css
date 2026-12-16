@@ -118,6 +118,7 @@ main {
   cursor: pointer;
 }
 .actions { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.actions.narrow { max-width: 320px; }
 .btn {
   display: flex;
   align-items: center;
