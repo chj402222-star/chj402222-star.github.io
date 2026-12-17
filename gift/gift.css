@@ -185,3 +185,14 @@ main {
   .hint { animation: none; }
   .line { transition: none; }
 }
+.save-note { margin: -2px 0 2px; font-size: 13px; line-height: 1.45; text-align: center; color: var(--on-night-sub); }
+
+/* 이 부적에 담긴 뜻(v2.24): 저장 버튼 위 접히는 칸. */
+.meaning { border-radius: 16px; background: rgba(255, 253, 248, 0.08); border: 1px solid rgba(233, 196, 106, 0.35); padding: 0 16px; text-align: left; }
+.meaning summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; font-weight: 700; color: var(--gold); }
+.meaning summary::-webkit-details-marker { display: none; }
+.meaning summary::after { content: '+'; font-size: 20px; line-height: 1; }
+.meaning[open] summary::after { content: '−'; }
+.meaning-body { margin: 0 0 10px; font-size: 15px; line-height: 1.6; color: var(--on-night); }
+.meaning-when-title { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--gold); }
+.meaning-when { margin: 0 0 14px; padding-left: 18px; font-size: 15px; line-height: 1.6; color: var(--on-night); }

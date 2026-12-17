@@ -18,6 +18,12 @@
   var isAndroid = /Android/i.test(ua);
   var inKakao = /KAKAOTALK/i.test(ua);
   var inApp = inKakao || /; wv\)|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);
+  // 라인·인스타그램 안 브라우저(v2.24): 저장이 막히면 기본 브라우저로 열라고만 안내한다.
+  var inLineOrInsta = /Instagram|Line\//i.test(ua);
+  // 카카오톡에서 "부적 저장하기"를 눌러 기본 브라우저로 넘어왔다는 표시(v2.24). 선물 내용 뒤에 붙인다.
+  // 선물 읽기는 # 뒤의 영문·숫자·-·_ 까지만 읽으므로 점(.)부터는 읽기에 끼지 않는다.
+  var EXTERNAL_MARK = '.b';
+  var cameFromKakao = location.hash.length > EXTERNAL_MARK.length + 1 && location.hash.slice(-EXTERNAL_MARK.length) === EXTERNAL_MARK;
   var $ = function (id) { return document.getElementById(id); };
   var page = $('page'), stage = $('stage'), canvas = $('canvas'), ctx = canvas.getContext('2d');
 
@@ -232,6 +238,23 @@
     if (isIOS) $('broken-get').textContent = '구글 플레이에서 보기';
     page.classList.remove('loading');
     return;
+  }
+
+  // 이 부적에 담긴 뜻(v2.24): 저장 버튼 위 접히는 칸. 앱 상세 화면과 같은 글.
+  if (def.meaning) {
+    $('meaning-title').textContent = D.meaningTitle;
+    $('meaning-body').textContent = def.meaning.body;
+    $('meaning-when-title').textContent = D.meaningWhenTitle;
+    def.meaning.when.forEach(function (w) {
+      var li = document.createElement('li');
+      li.textContent = w;
+      $('meaning-when').appendChild(li);
+    });
+    $('meaning').hidden = false;
+    // 펼치면 아래 칸이 길어진다. 무대(봉투·부적·카드)가 줄어 카드가 가려지지 않게, 펼치기 직전 높이로 묶고 페이지가 길어지게 한다.
+    $('meaning-title').addEventListener('click', function () {
+      if (!stage.style.flex) stage.style.flex = '0 0 ' + stage.clientHeight + 'px';
+    });
   }
 
   // ── 그림·글꼴·소리 받기 ─────────────────────────────────────────────
@@ -654,7 +677,20 @@
     }
     showOverlay(blob, isIOS ? '그림을 길게 눌러 "사진 앱에 저장"을 골라 주세요.' : '그림을 길게 눌러 저장해 주세요.');
   }
+  // 카카오톡 안 브라우저는 그림 저장(data:/blob:)을 막는다(v2.24). 같은 주소를 기본 브라우저로 연다.
+  function openOutsideKakao() {
+    var url = location.href.split('#')[0] + '#' + payload + EXTERNAL_MARK;
+    location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+  }
+  if (inKakao) {
+    $('save-note').textContent = '카카오톡에서는 저장이 막혀 있어 기본 브라우저로 열어 드려요.';
+    $('save-note').hidden = false;
+  } else if (inLineOrInsta) {
+    $('save-note').textContent = '저장이 안 되면 오른쪽 위 메뉴에서 "기본 브라우저로 열기"를 눌러 주세요.';
+    $('save-note').hidden = false;
+  }
   $('save').addEventListener('click', function () {
+    if (inKakao) return openOutsideKakao();
     if (!ready) return;
     if (saveBlob) return deliver(saveBlob, true);
     // 아직 만드는 중: 다 되면 넘긴다(아이폰은 이때 공유 창 대신 길게 눌러 저장하는 창을 띄운다).
@@ -668,6 +704,7 @@
 
   closedReady.then(function () {
     page.classList.remove('loading');
+    if (cameFromKakao) return kick();
     $('hint').hidden = false;
     startWobble();
     kick();
@@ -675,11 +712,20 @@
   allReady.then(function () {
     if (!imgs.art) {
       // 그림을 받지 못했다(연결 끊김 등).
+      $('hint').hidden = false;
       $('hint').textContent = '그림을 받지 못했어요. 페이지를 새로 고쳐 주세요.';
       return;
     }
     ready = true;
+    if (cameFromKakao) return openAtOnce();
     kick();
     if (pending) beginOpen();
   });
+  // 카카오톡에서 저장하려고 넘어왔으면 봉투 연출을 건너뛰고 부적과 저장 버튼을 바로 보여 준다(v2.24).
+  function openAtOnce() {
+    phase = 'opening';
+    openStart = performance.now() - openDur;
+    $('open').disabled = true;
+    kick();
+  }
 })();
