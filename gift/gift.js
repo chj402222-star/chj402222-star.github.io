@@ -341,6 +341,13 @@
   var get = $('get');
   get.href = getUrl();
   if (isIOS) get.textContent = '구글 플레이에서 보기';
+  // [앱에서 열기](v2.35): 옛 주소(chj402222-star.github.io)의 선물 링크는 새 주소로 넘어온 뒤라 앱 링크로 바로 열리지 않는다.
+  // 앱이 있으면 이 버튼으로 앱에서 열고(okja://open/gift), 없으면 플레이로 간다. 안드로이드에서만.
+  if (isAndroid && payload) {
+    var openApp = $('open-app');
+    openApp.href = getUrl();
+    openApp.hidden = false;
+  }
 
   function currentFrame(now) {
     if (phase === 'idle') return { closed: 1, flap: 0, seal: 0, rise: 0, out: 0 };
