@@ -3,28 +3,270 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com 'sha256-H/FAoyuDjFpTSL6rDngx10Zvd6kACfKevcOM7pCAB3k='; script-src 'sha256-W01vU2xHTEz1j+CI2GuLpQ0hFUn9kb9wEkOutmh+UnE='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>옥자할매 운세집</title>
-<meta name="description" content="옥자할매가 봐 주는 사주·타로·운세, 그리고 붓으로 써 주는 부적.">
-<link rel="stylesheet" href="site.css">
+<meta name="description" content="할매가 쉬운 말로 풀어 주는 사주, 궁합, 타로, 주파수, 부적. 가입 없이 바로 볼 수 있어요.">
+<link rel="canonical" href="https://okjafortune.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="옥자할매 운세집">
+<meta property="og:title" content="옥자할매 운세집">
+<meta property="og:description" content="할매가 쉬운 말로 풀어 주는 사주, 궁합, 타로, 주파수, 부적. 가입 없이 바로 볼 수 있어요.">
+<meta property="og:image" content="https://okjafortune.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="밤하늘 아래 붉은 부적 봉투와 옥자할매 운세집 제목">
+<meta property="og:url" content="https://okjafortune.com/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F2D47F" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1736" media="(prefers-color-scheme: dark)">
+<!-- 제목 글꼴(송명)은 구글 글꼴에서 이 페이지에 쓰는 글자만 받는다(주소는 build.cjs 가 채운다). 본문 글꼴은 앱과 같은 프리텐다드에서 글자만 남긴 파일(font/). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&amp;text=.%3FBIMT%C2%B7%C3%97%EA%B0%80%EA%B0%84%EA%B0%95%EA%B1%B4%EA%B2%81%EA%B2%8C%EA%B3%84%EA%B4%80%EA%B5%AC%EA%B6%81%EA%B8%88%EA%B8%B0%EA%B9%8C%EB%82%98%EB%8A%94%EB%8A%98%EB%8B%88%EB%8B%A4%EB%8F%84%EB%91%94%EB%93%9C%EB%9D%BC%EB%A0%87%EB%A1%9C%EB%A3%A8%EB%A5%BC%EB%A6%AC%EB%A7%8C%EB%A7%A4%EB%AC%B8%EB%AD%98%EB%B4%90%EB%B6%80%EB%B6%93%EC%82%AC%EC%84%B8%EC%86%8C%EC%86%8D%EC%88%98%EC%8B%9C%EC%8D%A8%EC%95%84%EC%95%88%EC%95%A0%EC%95%BD%EC%97%85%EC%97%90%EC%97%AD%EC%97%B0%EC%98%A4%EC%98%A5%EC%99%94%EC%9A%94%EC%9A%B4%EC%9B%83%EC%9B%90%EC%9C%BC%EC%9D%80%EC%9D%8C%EC%9D%98%EC%9D%B4%EC%9D%B8%EC%9E%85%EC%9E%90%EC%9E%91%EC%A0%81%EC%A0%84%EC%A3%BC%EC%A4%84%EC%A7%91%ED%83%80%ED%8C%8C%ED%8F%B0%ED%95%98%ED%95%99%ED%95%9C%ED%95%A0%ED%95%A9%ED%95%B4&amp;display=swap">
+<link rel="preload" href="font/pretendard-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* 부적 종이(괴황지) 바탕 · 먹 글씨 · 다홍 도장. 밤하늘은 그림 칸에만. (v2.40 기획실 시안) */
+@font-face{font-family:"OkjaPretendard";font-weight:400;font-display:swap;src:url(font/pretendard-400.woff2) format("woff2")}
+@font-face{font-family:"OkjaPretendard";font-weight:700 900;font-display:swap;src:url(font/pretendard-700.woff2) format("woff2")}
+:root{color-scheme:light;--paper:#F2D47F;--paper2:#EAC25F;--ink:#2A1A10;--ink2:#5C4430;--red:#A5281B;--on-red:#FFF6E6;--line:#C79A3A;--night:#1D1A40;--gold:#EBC566;--hanji:#FBF1DC;--disp:"Song Myung","Gowun Batang",serif;--body:"OkjaPretendard",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#1A1736;--paper2:#221E46;--ink:#F2E4C2;--ink2:#CBBC98;--red:#EE7A5F;--on-red:#2A1A10;--line:#4A4478}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#1A1736;--paper2:#221E46;--ink:#F2E4C2;--ink2:#CBBC98;--red:#EE7A5F;--on-red:#2A1A10;--line:#4A4478}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--body);overflow-x:hidden;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.15;margin:0}
+h2{font-size:clamp(30px,5vw,44px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 26px;border-radius:999px;font:700 17px/1.3 var(--body);text-align:center;text-decoration:none;border:2px solid var(--red)}
+.btn.main{background:var(--red);color:var(--on-red)}.btn.sub{color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:14px 20px;max-width:1180px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font:24px/1.2 var(--disp);text-decoration:none}
+.seal{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;background:#A5281B;color:#FFF1DE;font:16px/1 var(--disp);border-radius:6px;writing-mode:vertical-rl;letter-spacing:-1px}
+header nav a{display:inline-block;font-weight:700;font-size:16px;color:var(--red);text-decoration:none;padding:10px 4px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;max-width:1180px;margin:0 auto;padding:8px 20px 64px}
+.pic{position:relative;margin:0;aspect-ratio:4/4.3;border-radius:28px;overflow:hidden;background:var(--night) url(img/sky_night.webp) center 30%/cover;box-shadow:0 0 0 6px var(--paper),0 0 0 8px var(--red)}
+.pic .okja{position:absolute;left:30%;bottom:-2%;width:76%;height:auto}
+.sign{position:absolute;left:8%;top:0;width:76px;padding:22px 0 26px;background:#3A2316;border:3px solid var(--gold);border-top:0;border-radius:0 0 10px 10px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.sign b{writing-mode:vertical-rl;text-orientation:upright;font:400 30px/1 var(--disp);letter-spacing:6px;color:var(--gold)}
+.sign i{width:30px;height:30px;background:#A5281B;border-radius:4px;display:block}
+.bubble{position:absolute;z-index:2;left:30%;top:14%;max-width:54%;margin:0;background:var(--hanji);color:#2A1A10;font:21px/1.45 var(--disp);padding:16px 20px;border-radius:20px}
+.bubble::after{content:"";position:absolute;left:46%;bottom:-14px;border:14px solid transparent;border-bottom:0;border-top-color:var(--hanji)}
+.copy h1{font-size:clamp(40px,6vw,58px);line-height:1.05}
+.copy .lead{font-size:19px;margin:20px 0 28px;color:var(--ink2);max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.copy small{display:block;margin-top:18px;font-size:15px;color:var(--ink2)}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:28px}.pic{aspect-ratio:1/1.08;max-height:600px}.sign{width:60px;left:6%}.sign b{font-size:24px;letter-spacing:4px}.bubble{font-size:17px;top:7%;left:29%;max-width:66%;padding:12px 16px}.pic .okja{width:70%;left:33%;bottom:-3%}}
+/* 아주 좁을 때(휴대폰 화면을 크게 키운 경우): 간판은 빼고, 말풍선과 할매를 위아래로 놓아 글이 그림과 겹치지 않게 한다. */
+@media (max-width:340px){.pic{display:flex;flex-direction:column;aspect-ratio:auto;max-height:none}.sign{display:none}.bubble{position:relative;left:auto;top:auto;max-width:none;margin:14px 14px 0;font-size:15px;padding:10px 12px}.bubble::after{left:58%}.pic .okja{position:relative;left:auto;bottom:auto;width:78%;margin:16px 0 -3% auto}.copy h1{font-size:34px}.board h3,.promise h3,.ways h3{font-size:24px}.board .row{flex-wrap:wrap;gap:4px 10px}.board .dots{display:none}}
+
+.menu{background:var(--paper2);padding:72px 0}
+.board{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:48px;align-items:start}
+.board .side p{color:var(--ink2);margin:16px 0 0}
+.board ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.board li{padding:18px 0;border-bottom:1px solid var(--line)}
+.board .row{display:flex;align-items:baseline;gap:12px}
+.board h3{font-size:27px}
+.board .dots{flex:1 1 12px;border-bottom:2px dotted var(--ink2);transform:translateY(-6px)}
+.price{flex:none;font-weight:800;font-size:15px;color:var(--red);border:2px solid var(--red);border-radius:6px;padding:2px 10px}
+.board li p{margin:6px 0 0;color:var(--ink2)}
+.board .more{border-bottom:0;padding-top:20px}
+.note{font-size:14px;color:var(--ink2);margin-top:14px}
+@media (max-width:860px){.board{grid-template-columns:minmax(0,1fr);gap:24px}}
+
+.tal{padding:72px 0}
+.tal .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}
+.tal .head p{max-width:34em;margin:14px 0 0;color:var(--ink2)}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 20px/1 var(--body);cursor:pointer}
+.arrows button:disabled{opacity:.35;cursor:default}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 20px 12px;margin:0 -20px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.strip figure{flex:0 0 clamp(150px,22vw,210px);margin:0;scroll-snap-align:start;scroll-margin-left:20px}
+.strip img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 6px 18px rgba(60,30,0,.25)}
+.strip figcaption{font:20px/1.3 var(--disp);margin-top:10px}
+.strip figcaption span{display:block;font:14px/1.5 var(--body);color:var(--ink2);margin-top:2px}
+.tal small{display:block;font-size:14px;color:var(--ink2);margin-top:14px}
+
+.promise{background:var(--paper2);padding:72px 0}
+.promise ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.promise li{border-top:2px solid var(--ink);padding-top:20px;position:relative}
+.promise li::before{content:"";position:absolute;right:0;top:-15px;width:28px;height:28px;background:var(--red);border-radius:4px}
+.promise h3{font-size:28px;padding-right:40px}
+.promise p{margin:10px 0 0;color:var(--ink2)}
+@media (max-width:860px){.promise ul{grid-template-columns:minmax(0,1fr);gap:32px}}
+
+.start{background:var(--night);color:#F4E8CB;padding:72px 0}
+.start h2{color:var(--gold)}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:36px}
+.ways h3{font-size:28px;color:var(--gold)}
+.ways ol{margin:14px 0 24px;padding-left:1.3em}
+.ways li{margin:6px 0}
+.ways p{margin:14px 0 24px}
+.start .btn{border-color:var(--gold)}
+.start .btn.main{background:var(--gold);color:#2A1A10}.start .btn.sub{color:var(--gold)}
+.start :focus-visible{outline-color:var(--gold)}
+@media (max-width:860px){.ways{grid-template-columns:minmax(0,1fr)}}
+
+footer{padding:40px 0 56px;font-size:15px;color:var(--ink2)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer p{margin:4px 0}
+footer a{color:var(--ink);font-weight:700}
+</style>
 </head>
 <body>
+
+<header>
+  <a class="logo" href="./"><span class="seal" aria-hidden="true">옥자</span>옥자할매 운세집</a>
+  <nav aria-label="바로 가기"><a href="app/">웹에서 보기</a></nav>
+</header>
+
 <main>
-  <div class="hero">
-    <img src="gift/img/okja_smile.webp" width="240" height="285" alt="옥자할매">
-    <h1>옥자할매 운세집</h1>
-    <p>옥자할매가 봐 주는 사주·타로·운세, 그리고 붓으로 써 주는 부적.</p>
-    <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.okjafortune.okja_fortune">구글 플레이에서 보기</a></p>
-    <p><a class="btn" href="app/">웹에서 바로 쓰기</a></p>
+<section class="hero">
+  <div class="pic" role="img" aria-label="달 뜬 밤하늘 아래 웃고 있는 옥자할매와 세로 간판">
+    <div class="sign" aria-hidden="true"><b>옥자할매운세집</b><i></i></div>
+    <p class="bubble" aria-hidden="true">왔나? 오늘도 할매가<br>하루 봐줄게.</p>
+    <img class="okja" src="img/okja_smile.webp" alt="" width="900" height="903" fetchpriority="high">
   </div>
-  <ul class="links">
-    <li><a href="privacy/">개인정보 처리방침</a></li>
-  </ul>
-  <footer class="small">
-    <p>아이폰은 <a href="app/">okjafortune.com/app</a> 에서 쓸 수 있어요.</p>
-    <p>회원가입과 로그인이 없고, 넣으신 정보는 휴대폰(웹 버전은 그 브라우저) 안에만 저장돼요.</p>
-  </footer>
+  <div class="copy">
+    <h1>옥자할매<br>운세집</h1>
+    <p class="lead">사주, 궁합, 타로, 주파수까지 할매가 쉬운 말로 풀어 드려요. 가입 없이 이름, 성별, 생일만 넣으면 바로 볼 수 있어요.</p>
+    <div class="cta">
+      <a class="btn main" href="app/">웹에서 바로 보기</a>
+    </div>
+    <small>지금은 웹에서 바로 볼 수 있어요. 안드로이드 앱은 곧 나와요.</small>
+  </div>
+</section>
+
+<section class="menu" aria-labelledby="menu-title">
+  <div class="wrap board">
+    <div class="side">
+      <h2 id="menu-title">오늘은 뭘<br>봐 줄까?</h2>
+      <p>할매네 메뉴판이에요. 기본 풀이는 모두 공짜예요.</p>
+    </div>
+    <div>
+      <ul>
+        <li><div class="row"><h3>오늘의 운세</h3><span class="dots"></span><span class="price">공짜</span></div><p>점수와 분야별 기운, 이번 7일 흐름까지 보는 오늘 하루</p></li>
+        <li><div class="row"><h3>사주 × MBTI</h3><span class="dots"></span><span class="price">공짜</span></div><p>일간과 MBTI를 엮어 보는 160가지 나</p></li>
+        <li><div class="row"><h3>궁합</h3><span class="dots"></span><span class="price">공짜</span></div><p>정통 궁합부터 MBTI, 띠, 별자리, 이름까지 일곱 가지</p></li>
+        <li><div class="row"><h3>타로 · 주역</h3><span class="dots"></span><span class="price">공짜</span></div><p>마음속 질문을 카드와 괘로 물어보기</p></li>
+        <li><div class="row"><h3>주파수</h3><span class="dots"></span><span class="price">공짜</span></div><p>틀어 두고 쉬어 가는 소리 일곱 가지</p></li>
+        <li><div class="row"><h3>부적</h3><span class="dots"></span><span class="price">한 장씩</span></div><p>고른 부적에 바라는 문구를 붓으로 써 드려요. 오늘의 부적은 공짜</p></li>
+        <li class="more"><p>신년운세, 정통사주, 평생사주, 시간대 운세, 꿈해몽, 이사택일, 포춘쿠키도 있어요.</p></li>
+      </ul>
+      <p class="note">앱에서는 자세한 풀이 일부를 광고를 보거나 출석으로 모은 복주머니로 열어요. 평생사주 상세 같은 풀이 상품도 따로 있어요. 웹에는 광고가 없어요.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tal" aria-labelledby="tal-title">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="tal-title">원하는 문구를 붓으로 써 주는 부적</h2>
+        <p>마음에 드는 부적을 고르고 바라는 문구를 넣으면, 할매가 붓으로 한 획씩 써서 봉투에 담아 드려요. 오늘의 부적은 날마다 공짜로 받을 수 있어요.</p>
+      </div>
+      <div class="arrows"><button type="button" id="prev" aria-label="앞 부적" aria-controls="strip">‹</button><button type="button" id="next" aria-label="다음 부적" aria-controls="strip">›</button></div>
+    </div>
+    <div class="strip" id="strip" tabindex="0" role="region" aria-label="부적 그림 목록, 좌우 화살표로 넘겨요">
+      <figure><img src="img/tal_theme_love.webp" alt="연애 기원 부적 그림" width="440" height="729" loading="lazy"><figcaption>연애 기원 부적<span>마음이 닿기를</span></figcaption></figure>
+      <figure><img src="img/tal_theme_money.webp" alt="금전 기원 부적 그림" width="440" height="746" loading="lazy"><figcaption>금전 기원 부적<span>살림이 넉넉하기를</span></figcaption></figure>
+      <figure><img src="img/tal_theme_study.webp" alt="학업 기원 부적 그림" width="440" height="749" loading="lazy"><figcaption>학업 기원 부적<span>준비한 만큼 펼치기를</span></figcaption></figure>
+      <figure><img src="img/tal_theme_health.webp" alt="건강 기원 부적 그림" width="440" height="756" loading="lazy"><figcaption>건강 기원 부적<span>몸과 마음이 편하기를</span></figcaption></figure>
+      <figure><img src="img/tal_theme_people.webp" alt="인간관계 기원 부적 그림" width="440" height="737" loading="lazy"><figcaption>인간관계 기원 부적<span>좋은 사람이 곁에 있기를</span></figcaption></figure>
+      <figure><img src="img/tal_daily_sun.webp" alt="오늘의 부적 가운데 웃음 부적 그림" width="440" height="783" loading="lazy"><figcaption>웃음 부적<span>오늘의 부적 · 날마다 하나씩 공짜</span></figcaption></figure>
+    </div>
+    <small>부적은 기원을 담은 소장 아이템이며 특정한 결과를 보장하지 않아요.</small>
+  </div>
+</section>
+
+<section class="promise" aria-labelledby="promise-title">
+  <div class="wrap">
+    <h2 id="promise-title">할매가 하는 약속</h2>
+    <ul>
+      <li><h3>가입하라 안 한다</h3><p>이름, 성별, 생일만 넣으면 바로 봐요. 회원가입도 로그인도 없어요.</p></li>
+      <li><h3>적은 건 니 폰에만 둔다</h3><p>넣은 정보는 휴대폰(웹은 브라우저) 안에만 저장되고, 서버로 보내지 않아요.</p></li>
+      <li><h3>겁주는 소리는 안 한다</h3><p>액운이나 불길한 말로 결제를 재촉하지 않아요. 운세는 재미로 보고, 결정은 직접 하세요.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="start" aria-labelledby="start-title">
+  <div class="wrap">
+    <h2 id="start-title">이렇게 시작해요</h2>
+    <div class="ways">
+      <div>
+        <h3>아이폰</h3>
+        <ol>
+          <li>사파리에서 okjafortune.com/app 을 열어요.</li>
+          <li>아래쪽 공유 버튼을 눌러요.</li>
+          <li>'홈 화면에 추가'를 누르면 앱처럼 쓸 수 있어요.</li>
+        </ol>
+        <a class="btn main" href="app/">웹에서 바로 보기</a>
+      </div>
+      <div>
+        <h3>안드로이드</h3>
+        <p>안드로이드 앱은 곧 구글 플레이에 나와요. 그때까지는 크롬에서 okjafortune.com/app 을 열면 바로 볼 수 있어요.</p>
+        <a class="btn sub" href="app/">웹에서 바로 보기</a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><b>Playwith</b></p>
+      <p>문의 <a href="mailto:chj402222@gmail.com">chj402222@gmail.com</a></p>
+      <p><a href="privacy/">개인정보 처리방침</a></p>
+    </div>
+    <div>
+      <p>MBTI는 The Myers &amp; Briggs Foundation의 등록 상표이며, 옥자할매 운세집은 해당 재단과 관련이 없어요.</p>
+      <p>© 2026 Playwith</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const strip = document.getElementById('strip');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  // 한 장씩: 지금 맨 앞에 온 부적에서 앞뒤 부적의 자리로 간다(끝에 닿아 있을 때도 한 번에 한 장).
+  const step = (d) => {
+    const figs = [...strip.querySelectorAll('figure')];
+    const base = strip.getBoundingClientRect().left + parseFloat(getComputedStyle(strip).paddingLeft);
+    let i = figs.findIndex((f) => f.getBoundingClientRect().left >= base - 2);
+    if (i < 0) i = figs.length - 1;
+    const j = Math.max(0, Math.min(figs.length - 1, i + d));
+    const max = strip.scrollWidth - strip.clientWidth;
+    const left = Math.max(0, Math.min(max, strip.scrollLeft + figs[j].getBoundingClientRect().left - base));
+    strip.scrollTo({ left, behavior: calm.matches ? 'auto' : 'smooth' });
+  };
+  const ends = () => {
+    prev.disabled = strip.scrollLeft <= 2;
+    next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
+  };
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  strip.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+  strip.addEventListener('scroll', ends, { passive: true });
+  addEventListener('resize', ends);
+  ends();
+}
+</script>
 </body>
 </html>
