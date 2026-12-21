@@ -1,0 +1,21 @@
+{
+    "name": "옥자할매 운세집",
+    "short_name": "옥자할매",
+    "id": "/app/",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#1E1B3A",
+    "theme_color": "#1E1B3A",
+    "description": "오늘의 운세, 사주, 타로, 궁합을 할매 말투로 봐요. 기록은 이 브라우저 안에만 저장돼요.",
+    "lang": "ko",
+    "orientation": "portrait",
+    "prefer_related_applications": false,
+    "icons": [
+        { "src": "icons/Icon-180.png", "sizes": "180x180", "type": "image/png" },
+        { "src": "icons/Icon-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "icons/Icon-512.png", "sizes": "512x512", "type": "image/png" },
+        { "src": "icons/Icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+        { "src": "icons/Icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ]
+}

@@ -181,13 +181,16 @@
   var colorName = gift ? { r: 'red', n: 'navy', g: 'gold' }[gift.c] : null;
 
   var PLAY = 'https://play.google.com/store/apps/details?id=' + D.packageId;
+  // 웹 버전(v2.39): 아이폰·PC 는 플레이 대신 웹 버전으로 보낸다. 안드로이드는 그대로 플레이(앱).
+  var WEB_APP = '/app/';
   function playUrl(medium) {
     var ref = 'utm_source=okja_gift&utm_medium=' + medium + (payload ? '&gift=' + payload : '');
     return PLAY + '&referrer=' + encodeURIComponent(ref);
   }
   /** 안드로이드: 앱이 있으면 앱에서 선물을 열고(okja://open/gift), 없으면 설치 추천 정보에 선물을 실어 플레이로 간다. */
   function getUrl() {
-    if (isAndroid && payload) {
+    if (!isAndroid) return WEB_APP;
+    if (payload) {
       return 'intent://open/gift?p=' + payload + '#Intent;scheme=okja;package=' + D.packageId + ';S.browser_fallback_url=' + encodeURIComponent(playUrl('gift_page')) + ';end';
     }
     return playUrl('gift_page');
@@ -212,8 +215,7 @@
     stage.hidden = true;
     $('slot').hidden = true;
     $('welcome').hidden = false;
-    $('welcome-get').href = isIOS ? PLAY : playUrl('gift_home');
-    if (isIOS) $('welcome-get').textContent = '구글 플레이에서 보기';
+    $('welcome-get').href = isAndroid ? playUrl('gift_home') : WEB_APP;
     $('welcome-demo').addEventListener('click', function (e) {
       e.preventDefault();
       var t = new Date();
@@ -234,8 +236,7 @@
     stage.hidden = true;
     $('slot').hidden = true;
     $('broken').hidden = false;
-    $('broken-get').href = isIOS ? PLAY : playUrl('broken_page');
-    if (isIOS) $('broken-get').textContent = '구글 플레이에서 보기';
+    $('broken-get').href = isAndroid ? playUrl('broken_page') : WEB_APP;
     page.classList.remove('loading');
     return;
   }
@@ -340,7 +341,6 @@
   $('open').setAttribute('aria-label', (gift.f ? gift.f + ' 님이 보낸 ' : '') + '선물 봉투. 눌러서 열어 보세요.');
   var get = $('get');
   get.href = getUrl();
-  if (isIOS) get.textContent = '구글 플레이에서 보기';
   // [앱에서 열기](v2.35): 옛 주소(chj402222-star.github.io)의 선물 링크는 새 주소로 넘어온 뒤라 앱 링크로 바로 열리지 않는다.
   // 앱이 있으면 이 버튼으로 앱에서 열고(okja://open/gift), 없으면 플레이로 간다. 안드로이드에서만.
   if (isAndroid && payload) {

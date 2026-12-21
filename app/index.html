@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- flutter build web --base-href /app/ 가 이 값을 바꿔 넣는다. -->
+  <base href="/app/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="옥자할매 운세집 웹 버전. 오늘의 운세, 사주, 타로, 궁합을 할매 말투로 봐요. 기록은 이 브라우저 안에만 저장돼요.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1E1B3A">
+
+  <!-- 아이폰 홈 화면에 추가했을 때 앱처럼(v2.39) -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="옥자할매">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icons/Icon-180.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>옥자할매 운세집</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preload" href="okja_loading.webp" as="image">
+  <style>
+    html, body { margin: 0; height: 100%; background: #1E1B3A; }
+    /* 불러오는 동안 하얀 화면 대신 할매 그림(v2.39 6장). 첫 화면이 그려지면 앱이 걷어 낸다. */
+    #okja-loading {
+      position: fixed; inset: 0; z-index: 9;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #1E1B3A; color: #F7F1E4; text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      transition: opacity .4s ease;
+    }
+    #okja-loading.done { opacity: 0; pointer-events: none; }
+    #okja-loading img { width: 150px; height: auto; animation: okja-bob 1.8s ease-in-out infinite; }
+    #okja-loading p { margin: 18px 0 0; font-size: 17px; font-weight: 600; }
+    #okja-loading small { margin-top: 10px; font-size: 14px; opacity: 0; color: #CFC6E6; animation: okja-late .3s ease 12s forwards; }
+    @keyframes okja-bob { 50% { transform: translateY(-6px); } }
+    @keyframes okja-late { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { #okja-loading img { animation: none; } }
+  </style>
+</head>
+<body>
+  <div id="okja-loading" role="status" aria-live="polite">
+    <img src="okja_loading.webp" alt="" width="150" height="178">
+    <p>할매가 운세집 문 여는 중…</p>
+    <small>처음에는 조금 걸려요. 오래 걸리면 새로 고침해 주세요.</small>
+  </div>
+  <noscript><p style="color:#F7F1E4;text-align:center;padding:24px">옥자할매 운세집 웹 버전은 자바스크립트를 켜야 열려요.</p></noscript>
+  <script>
+    // 하위 화면 주소로 바로 열거나 새로 고침하면(v2.39): 홈부터 열고, 그 화면은 앱이 홈 위에 올린다(뒤로 가기가 홈으로).
+    (function () {
+      var h = location.hash || '', p = h.replace(/^#/, '').split('?')[0];
+      if (['', '/', '/home', '/fortune', '/talisman', '/vault', '/welcome'].indexOf(p) < 0) {
+        try { sessionStorage.setItem('okja.deep', h.slice(1)); history.replaceState(null, '', location.pathname + location.search + '#/home'); } catch (e) {}
+      }
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
