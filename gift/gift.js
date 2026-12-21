@@ -180,10 +180,13 @@
   var payload = gift ? C.encode(gift) : null;
   var colorName = gift ? { r: 'red', n: 'navy', g: 'gold' }[gift.c] : null;
 
-  var PLAY = 'https://play.google.com/store/apps/details?id=' + D.packageId;
+  // 플레이 주소(v2.40 후속): 앱의 web_mode.dart kPlayStage 에 따라 테스트 참여 주소 또는 스토어 주소(build.cjs 가 넣음).
+  var PLAY = D.playUrl;
   // 웹 버전(v2.39): 아이폰·PC 는 플레이 대신 웹 버전으로 보낸다. 안드로이드는 그대로 플레이(앱).
   var WEB_APP = '/app/';
   function playUrl(medium) {
+    // 테스트 참여 주소는 설치 추천 정보(referrer)를 넘기지 않으므로 그대로 보낸다.
+    if (D.playTesting) return PLAY;
     var ref = 'utm_source=okja_gift&utm_medium=' + medium + (payload ? '&gift=' + payload : '');
     return PLAY + '&referrer=' + encodeURIComponent(ref);
   }
@@ -198,6 +201,27 @@
 
   window.addEventListener('hashchange', function () { location.reload(); });
 
+  /** 할매 한마디를 문장 덩어리(.u)로 나눠 넣는다(v2.40 후속): 줄은 문장 사이에서 먼저 바뀐다. */
+  function putLine(id, text) {
+    var el = $(id);
+    el.textContent = '';
+    var cur = '';
+    var parts = String(text || '').split(' ');
+    var chunks = [];
+    for (var i = 0; i < parts.length; i++) {
+      cur += (cur ? ' ' : '') + parts[i];
+      if (/[.?!…~]$/.test(parts[i])) { chunks.push(cur); cur = ''; }
+    }
+    if (cur) chunks.push(cur);
+    chunks.forEach(function (s, k) {
+      if (k) el.appendChild(document.createTextNode(' '));
+      var sp = document.createElement('span');
+      sp.className = 'u';
+      sp.textContent = s;
+      el.appendChild(sp);
+    });
+  }
+
   function setLine(which) {
     $('line-a').classList.toggle('off', which !== 'a');
     $('line-b').classList.toggle('off', which !== 'b');
@@ -208,8 +232,8 @@
   // 주소만으로 열었을 때(# 뒤도 ?p= 도 없음, v2.23): 찢어진 봉투가 아니라 맞이 화면과 예시 선물.
   var noPayload = location.hash.replace(/^#/, '').trim() === '' && !/[?&]p=/.test(location.search);
   if (!gift && noPayload) {
-    $('line-a').textContent = D.lines.empty;
-    $('line-b').textContent = '';
+    putLine('line-a', D.lines.empty);
+    putLine('line-b', '');
     setLine('a');
     document.title = '옥자할매 부적 선물 · 옥자할매 운세집';
     stage.hidden = true;
@@ -229,8 +253,8 @@
 
   if (!gift || !def || !lay) {
     // 찢어진 봉투.
-    $('line-a').textContent = D.lines.broken;
-    $('line-b').textContent = '';
+    putLine('line-a', D.lines.broken);
+    putLine('line-b', '');
     setLine('a');
     document.title = '봉투가 찢어졌어요 · 옥자할매 운세집';
     stage.hidden = true;
@@ -333,8 +357,8 @@
   var dpr = Math.min(window.devicePixelRatio || 1, 3);
   var openDur = reduced ? Gm.fadeMs : Gm.openMs;
 
-  $('line-a').textContent = D.lines.open;
-  $('line-b').textContent = D.lines.reveal;
+  putLine('line-a', D.lines.open);
+  putLine('line-b', D.lines.reveal);
   setLine('a');
   $('card-from').textContent = gift.f ? gift.f + ' 님이 보낸 부적이에요' : '누군가 보낸 부적이에요';
   $('card-message').textContent = gift.m || '';

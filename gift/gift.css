@@ -22,6 +22,9 @@ body {
   overflow-wrap: anywhere;
   -webkit-tap-highlight-color: transparent;
 }
+/* 읽기 쉬운 줄바꿈(v2.40 후속): .u 는 뜻 덩어리(문장). 덩어리 사이에서 먼저 줄을 바꾸고, 길면 안에서 고르게 나눈다. */
+.u { display: inline-block; text-wrap: balance; }
+p, li { text-wrap: pretty; }
 main {
   max-width: 520px;
   margin: 0 auto;

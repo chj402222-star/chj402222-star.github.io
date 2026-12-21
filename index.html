@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com 'sha256-H/FAoyuDjFpTSL6rDngx10Zvd6kACfKevcOM7pCAB3k='; script-src 'sha256-W01vU2xHTEz1j+CI2GuLpQ0hFUn9kb9wEkOutmh+UnE='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com 'sha256-MeMxymPnqKuOzKL2c7yxMPI+0WeEZzTh+9m9Wp6yMVw='; script-src 'sha256-W01vU2xHTEz1j+CI2GuLpQ0hFUn9kb9wEkOutmh+UnE='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>옥자할매 운세집</title>
 <meta name="description" content="할매가 쉬운 말로 풀어 주는 사주, 궁합, 타로, 주파수, 부적. 가입 없이 바로 볼 수 있어요.">
@@ -41,6 +41,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--body);overflow-x:hidden;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
 h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.15;margin:0}
 h2{font-size:clamp(30px,5vw,44px)}
+/* 읽기 쉬운 줄바꿈(v2.40 후속): .u 는 뜻 덩어리. 덩어리 사이에서만 줄을 바꾸고, 덩어리가 줄보다 길 때만 안에서 바꾼다(넘치지 않음).
+   제목·그림 이름은 줄 길이를 고르게, 문단은 마지막 줄에 한 낱말만 남지 않게(되는 브라우저에서). */
+.u{display:inline-block}
+h1,h2,h3,figcaption{text-wrap:balance}
+p,small,li{text-wrap:pretty}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
@@ -92,9 +97,11 @@ header nav a{display:inline-block;font-weight:700;font-size:16px;color:var(--red
 .strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 20px 12px;margin:0 -20px;scrollbar-width:thin;overscroll-behavior-x:contain}
 .strip figure{flex:0 0 clamp(150px,22vw,210px);margin:0;scroll-snap-align:start;scroll-margin-left:20px}
 .strip img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 6px 18px rgba(60,30,0,.25)}
-.strip figcaption{font:20px/1.3 var(--disp);margin-top:10px}
+.strip figcaption{font:19px/1.3 var(--disp);margin-top:10px}
 .strip figcaption span{display:block;font:14px/1.5 var(--body);color:var(--ink2);margin-top:2px}
 .tal small{display:block;font-size:14px;color:var(--ink2);margin-top:14px}
+/* 부적 줄 제목은 휴대폰에서도 한 줄(글자 크기를 화면 너비에 맞춤). 아주 좁으면(340px 아래) 두 줄. */
+.tal h2{font-size:min(clamp(30px,5vw,44px),max(22px,calc((100vw - 40px) / 14.4)))}
 
 .promise{background:var(--paper2);padding:72px 0}
 .promise ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
@@ -138,11 +145,12 @@ footer a{color:var(--ink);font-weight:700}
   </div>
   <div class="copy">
     <h1>옥자할매<br>운세집</h1>
-    <p class="lead">사주, 궁합, 타로, 주파수까지 할매가 쉬운 말로 풀어 드려요. 가입 없이 이름, 성별, 생일만 넣으면 바로 볼 수 있어요.</p>
+    <p class="lead"><span class="u">사주, 궁합, 타로, 주파수까지</span> <span class="u">할매가 쉬운 말로 풀어 드려요.</span> <span class="u">가입 없이 이름, 성별, 생일만 넣으면</span> <span class="u">바로 볼 수 있어요.</span></p>
     <div class="cta">
       <a class="btn main" href="app/">웹에서 바로 보기</a>
+      <a class="btn sub" href="https://play.google.com/apps/testing/com.okjafortune.okja_fortune">구글 플레이에서 받기</a>
     </div>
-    <small>지금은 웹에서 바로 볼 수 있어요. 안드로이드 앱은 곧 나와요.</small>
+    <small><span class="u">안드로이드 앱은 지금 테스트 중이에요.</span> <span class="u">초대받은 분은 플레이에서</span> <span class="u">'테스터 되기'를 누른 뒤 설치해 주세요.</span></small>
   </div>
 </section>
 
@@ -150,19 +158,19 @@ footer a{color:var(--ink);font-weight:700}
   <div class="wrap board">
     <div class="side">
       <h2 id="menu-title">오늘은 뭘<br>봐 줄까?</h2>
-      <p>할매네 메뉴판이에요. 기본 풀이는 모두 공짜예요.</p>
+      <p><span class="u">할매네 메뉴판이에요.</span> <span class="u">기본 풀이는 모두 공짜예요.</span></p>
     </div>
     <div>
       <ul>
-        <li><div class="row"><h3>오늘의 운세</h3><span class="dots"></span><span class="price">공짜</span></div><p>점수와 분야별 기운, 이번 7일 흐름까지 보는 오늘 하루</p></li>
-        <li><div class="row"><h3>사주 × MBTI</h3><span class="dots"></span><span class="price">공짜</span></div><p>일간과 MBTI를 엮어 보는 160가지 나</p></li>
-        <li><div class="row"><h3>궁합</h3><span class="dots"></span><span class="price">공짜</span></div><p>정통 궁합부터 MBTI, 띠, 별자리, 이름까지 일곱 가지</p></li>
-        <li><div class="row"><h3>타로 · 주역</h3><span class="dots"></span><span class="price">공짜</span></div><p>마음속 질문을 카드와 괘로 물어보기</p></li>
-        <li><div class="row"><h3>주파수</h3><span class="dots"></span><span class="price">공짜</span></div><p>틀어 두고 쉬어 가는 소리 일곱 가지</p></li>
-        <li><div class="row"><h3>부적</h3><span class="dots"></span><span class="price">한 장씩</span></div><p>고른 부적에 바라는 문구를 붓으로 써 드려요. 오늘의 부적은 공짜</p></li>
-        <li class="more"><p>신년운세, 정통사주, 평생사주, 시간대 운세, 꿈해몽, 이사택일, 포춘쿠키도 있어요.</p></li>
+        <li><div class="row"><h3>오늘의 운세</h3><span class="dots"></span><span class="price">공짜</span></div><p><span class="u">점수와 분야별 기운,</span> <span class="u">이번 7일 흐름까지 보는 오늘 하루</span></p></li>
+        <li><div class="row"><h3>사주 × MBTI</h3><span class="dots"></span><span class="price">공짜</span></div><p><span class="u">일간과 MBTI를 엮어 보는</span> <span class="u">160가지 나</span></p></li>
+        <li><div class="row"><h3>궁합</h3><span class="dots"></span><span class="price">공짜</span></div><p><span class="u">정통 궁합부터</span> <span class="u">MBTI, 띠, 별자리, 이름까지 일곱 가지</span></p></li>
+        <li><div class="row"><h3>타로 · 주역</h3><span class="dots"></span><span class="price">공짜</span></div><p><span class="u">마음속 질문을</span> <span class="u">카드와 괘로 물어보기</span></p></li>
+        <li><div class="row"><h3>주파수</h3><span class="dots"></span><span class="price">공짜</span></div><p><span class="u">틀어 두고 쉬어 가는</span> <span class="u">소리 일곱 가지</span></p></li>
+        <li><div class="row"><h3>부적</h3><span class="dots"></span><span class="price">한 장씩</span></div><p><span class="u">고른 부적에 바라는 문구를</span> <span class="u">붓으로 써 드려요.</span> <span class="u">오늘의 부적은 공짜예요.</span></p></li>
+        <li class="more"><p><span class="u">신년운세, 정통사주, 평생사주,</span> <span class="u">시간대 운세, 꿈해몽,</span> <span class="u">이사택일, 포춘쿠키도 있어요.</span></p></li>
       </ul>
-      <p class="note">앱에서는 자세한 풀이 일부를 광고를 보거나 출석으로 모은 복주머니로 열어요. 평생사주 상세 같은 풀이 상품도 따로 있어요. 웹에는 광고가 없어요.</p>
+      <p class="note"><span class="u">앱에서는 자세한 풀이 일부를</span> <span class="u">광고를 보거나 출석으로 모은 복주머니로 열어요.</span> <span class="u">평생사주 상세 같은 풀이 상품도 따로 있어요.</span> <span class="u">웹에는 광고가 없어요.</span></p>
     </div>
   </div>
 </section>
@@ -172,7 +180,7 @@ footer a{color:var(--ink);font-weight:700}
     <div class="head">
       <div>
         <h2 id="tal-title">원하는 문구를 붓으로 써 주는 부적</h2>
-        <p>마음에 드는 부적을 고르고 바라는 문구를 넣으면, 할매가 붓으로 한 획씩 써서 봉투에 담아 드려요. 오늘의 부적은 날마다 공짜로 받을 수 있어요.</p>
+        <p><span class="u">마음에 드는 부적을 고르고</span> <span class="u">바라는 문구를 넣으면,</span> <span class="u">할매가 붓으로 한 획씩 써서</span> <span class="u">봉투에 담아 드려요.</span> <span class="u">오늘의 부적은 날마다 공짜예요.</span></p>
       </div>
       <div class="arrows"><button type="button" id="prev" aria-label="앞 부적" aria-controls="strip">‹</button><button type="button" id="next" aria-label="다음 부적" aria-controls="strip">›</button></div>
     </div>
@@ -182,9 +190,9 @@ footer a{color:var(--ink);font-weight:700}
       <figure><img src="img/tal_theme_study.webp" alt="학업 기원 부적 그림" width="440" height="749" loading="lazy"><figcaption>학업 기원 부적<span>준비한 만큼 펼치기를</span></figcaption></figure>
       <figure><img src="img/tal_theme_health.webp" alt="건강 기원 부적 그림" width="440" height="756" loading="lazy"><figcaption>건강 기원 부적<span>몸과 마음이 편하기를</span></figcaption></figure>
       <figure><img src="img/tal_theme_people.webp" alt="인간관계 기원 부적 그림" width="440" height="737" loading="lazy"><figcaption>인간관계 기원 부적<span>좋은 사람이 곁에 있기를</span></figcaption></figure>
-      <figure><img src="img/tal_daily_sun.webp" alt="오늘의 부적 가운데 웃음 부적 그림" width="440" height="783" loading="lazy"><figcaption>웃음 부적<span>오늘의 부적 · 날마다 하나씩 공짜</span></figcaption></figure>
+      <figure><img src="img/tal_daily_sun.webp" alt="오늘의 부적 가운데 웃음 부적 그림" width="440" height="783" loading="lazy"><figcaption>웃음 부적<span>오늘의 부적 · 날마다 공짜</span></figcaption></figure>
     </div>
-    <small>부적은 기원을 담은 소장 아이템이며 특정한 결과를 보장하지 않아요.</small>
+    <small><span class="u">부적은 기원을 담은 소장 아이템이며</span> <span class="u">특정한 결과를 보장하지 않아요.</span></small>
   </div>
 </section>
 
@@ -192,9 +200,9 @@ footer a{color:var(--ink);font-weight:700}
   <div class="wrap">
     <h2 id="promise-title">할매가 하는 약속</h2>
     <ul>
-      <li><h3>가입하라 안 한다</h3><p>이름, 성별, 생일만 넣으면 바로 봐요. 회원가입도 로그인도 없어요.</p></li>
-      <li><h3>적은 건 니 폰에만 둔다</h3><p>넣은 정보는 휴대폰(웹은 브라우저) 안에만 저장되고, 서버로 보내지 않아요.</p></li>
-      <li><h3>겁주는 소리는 안 한다</h3><p>액운이나 불길한 말로 결제를 재촉하지 않아요. 운세는 재미로 보고, 결정은 직접 하세요.</p></li>
+      <li><h3>가입하라 안 한다</h3><p><span class="u">이름, 성별, 생일만 넣으면</span> <span class="u">바로 봐요.</span> <span class="u">회원가입도 로그인도 없어요.</span></p></li>
+      <li><h3><span class="u">적은 건</span> <span class="u">니 폰에만 둔다</span></h3><p><span class="u">넣은 정보는 휴대폰(웹은 브라우저) 안에만</span> <span class="u">저장되고, 서버로 보내지 않아요.</span></p></li>
+      <li><h3><span class="u">겁주는 소리는</span> <span class="u">안 한다</span></h3><p><span class="u">액운이나 불길한 말로</span> <span class="u">결제를 재촉하지 않아요.</span> <span class="u">운세는 재미로 보고,</span> <span class="u">결정은 직접 하세요.</span></p></li>
     </ul>
   </div>
 </section>
@@ -206,16 +214,17 @@ footer a{color:var(--ink);font-weight:700}
       <div>
         <h3>아이폰</h3>
         <ol>
-          <li>사파리에서 okjafortune.com/app 을 열어요.</li>
+          <li><span class="u">사파리에서</span> <span class="u">okjafortune.com/app 을 열어요.</span></li>
           <li>아래쪽 공유 버튼을 눌러요.</li>
-          <li>'홈 화면에 추가'를 누르면 앱처럼 쓸 수 있어요.</li>
+          <li><span class="u">'홈 화면에 추가'를 누르면</span> <span class="u">앱처럼 쓸 수 있어요.</span></li>
         </ol>
         <a class="btn main" href="app/">웹에서 바로 보기</a>
       </div>
       <div>
         <h3>안드로이드</h3>
-        <p>안드로이드 앱은 곧 구글 플레이에 나와요. 그때까지는 크롬에서 okjafortune.com/app 을 열면 바로 볼 수 있어요.</p>
-        <a class="btn sub" href="app/">웹에서 바로 보기</a>
+        <p><span class="u">안드로이드 앱은 지금</span> <span class="u">구글 플레이에서 테스트 중이에요.</span> <span class="u">초대받은 분은 아래 버튼으로 들어가</span> <span class="u">'테스터 되기'를 누른 다음</span> <span class="u">설치해 주세요.</span></p>
+        <p><span class="u">다른 분은 크롬에서</span> <span class="u">okjafortune.com/app 을 열면</span> <span class="u">바로 볼 수 있어요.</span></p>
+        <a class="btn sub" href="https://play.google.com/apps/testing/com.okjafortune.okja_fortune">구글 플레이에서 받기</a>
       </div>
     </div>
   </div>
@@ -230,7 +239,7 @@ footer a{color:var(--ink);font-weight:700}
       <p><a href="privacy/">개인정보 처리방침</a></p>
     </div>
     <div>
-      <p>MBTI는 The Myers &amp; Briggs Foundation의 등록 상표이며, 옥자할매 운세집은 해당 재단과 관련이 없어요.</p>
+      <p><span class="u">MBTI는 The Myers &amp; Briggs Foundation의</span> <span class="u">등록 상표이며,</span> <span class="u">옥자할매 운세집은</span> <span class="u">해당 재단과 관련이 없어요.</span></p>
       <p>© 2026 Playwith</p>
     </div>
   </div>
